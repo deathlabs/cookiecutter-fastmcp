@@ -9,7 +9,7 @@ COPY {{ cookiecutter.project_slug }}/tools/ tools/
 COPY {{ cookiecutter.project_slug }}/uv.lock uv.lock
 ENV UV_PYTHON_INSTALL_DIR=/home/{{ cookiecutter.project_slug }}/.uv-python
 RUN apk add --no-cache python3=3.14.11-r0 uv=0.11.19-r2 && \
-    apk upgrade --no-cache libcrypto3 libssl3 &&\
+    apk upgrade --no-cache libcrypto3 libssl3 busybox busybox-binsh ssl_client zlib sqlite-libs &&\
     uv sync --frozen --python /usr/bin/python3 && \
     addgroup -g 1000 {{ cookiecutter.project_slug }} &&\
     adduser -D -G {{ cookiecutter.project_slug }} -u 1000 {{ cookiecutter.project_slug }} -h /home/{{ cookiecutter.project_slug }}/ &&\
