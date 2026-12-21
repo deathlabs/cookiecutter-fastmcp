@@ -7,3 +7,6 @@ dependencies = [
     "defusedxml",
     "fastmcp",
 ]
+
+[tool.uv]
+constraint-dependencies = ["cryptography>=50.0.0"]
